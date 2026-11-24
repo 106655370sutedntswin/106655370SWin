@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Working Soft Consumption Product</title>
+    <style>
+        body {
+            background-image: url("product_logo.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        p {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Working Soft Consumption Product</h1>
+
+    <p>WELCOME to the about page we Tell you about Product</p>
+
+    <!-- Navigation Buttons -->
+    <div id="btn-go-product"></div>
+    <div id="btn-go-home"></div>
+
+    <script>
+        function createImageButton({ containerId, href, src, alt, captionText }) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const link = document.createElement("a");
+            link.href = href;
+
+            const image = document.createElement("img");
+            image.src = src;
+            image.alt = alt;
+            image.style.width = "150px";
+            image.style.height = "auto";
+
+            link.appendChild(image);
+            container.appendChild(link);
+
+            if (captionText) {
+                const text = document.createElement("p");
+                text.textContent = captionText;
+                container.appendChild(text);
+            }
+        }
+
+        createImageButton({
+            containerId: "btn-go-product",
+            href: "Product.html",
+            src: "Button_Image2.png",
+            alt: "Go to Product Page",
+            captionText: "Check out the Product!"
+        });
+
+        createImageButton({
+            containerId: "btn-go-home",
+            href: "Home Page.html",
+            src: "Button_Image.png",
+            alt: "Back to Home Page",
+            captionText: "Back to Home"
+        });
+    </script>
+
+</body>
+</html>
