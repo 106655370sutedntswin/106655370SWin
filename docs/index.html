@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Working Soft Consumption Product</title>
+    <style>
+        body {
+            background-image: url("images/product_logo.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        p {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <h1>Working Soft Consumption Product</h1>
+
+    <p>Welcome to the Working Soft Consumption Product Webpage. WE do Product.</p>
+    <p>Click Here on the Cheeky Fella TO Find out more!!</p>
+
+    <!-- About Page Button -->
+    <div id="btn-about-page"></div>
+
+    <!-- Product Page button -->
+    <div id="btn-product"></div>
+
+    <script>
+        function createImageButton({ containerId, href, src, alt, captionText }) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const link = document.createElement("a");
+            link.href = href;
+
+            const image = document.createElement("img");
+            image.src = src;
+            image.alt = alt;
+            image.style.width = "150px";
+            image.style.height = "auto";
+
+            link.appendChild(image);
+            container.appendChild(link);
+
+            if (captionText) {
+                const text = document.createElement("p");
+                text.textContent = captionText;
+                container.appendChild(text);
+            }
+        }
+
+
+
+        createImageButton({
+            containerId: "btn-about-page",
+            href: "about.html",
+            src: "images/Button_Image.png",
+            alt: "Go to About Page",
+            captionText: "CLick Here for Product for sale WOW"
+        });
+
+        createImageButton({
+            containerId: "btn-product",
+            href: "Product.html",
+            src: "images/Button_Image2.png",
+            alt: "Go to Product Page"
+        });
+    </script>
+
+</body>
+</html>

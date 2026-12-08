@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product - Working Soft Consumption Product</title>
+    <style>
+        body {
+            background-image: url("images/product_logo.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        p {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Working Soft Consumption Product</h1>
+
+    <p>WOW SHOULD buy car WOW</p>
+
+    <!-- Car Image & Home Button -->
+    <div id="btn-car-product"></div>
+	<table border="1" style="border-collapse: collapse;">
+  <tr>
+    <th>CARName</th>
+    <th>CARTYPE</th>
+    <th>Price</th>
+  </tr>
+  <tr>
+    <td>XSPeedster</td>
+    <td>Really FAST Car</td>
+    <td>$300000</td>
+  </tr>
+  <tr>
+    <td>NOTsofastbutGood</td>
+    <td>FAST Car</td>
+    <td>$299999</td>
+  </tr>
+</table>
+
+    <div id="btn-back-home"></div>
+
+    <script>
+        function createImageButton({ containerId, href, src, alt, captionText, width = "150px" }) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const link = document.createElement("a");
+            link.href = href;
+
+            const image = document.createElement("img");
+            image.src = src;
+            image.alt = alt;
+            image.style.width = width;
+            image.style.height = "auto";
+
+            link.appendChild(image);
+            container.appendChild(link);
+
+            if (captionText) {
+                const text = document.createElement("p");
+                text.textContent = captionText;
+                container.appendChild(text);
+            }
+        }
+
+        createImageButton({
+            containerId: "btn-car-product",
+            href: "about.html",
+            src: "images/CarImage.png",
+            alt: "Car Product Image",
+            captionText: "Click the car to learn more on the About page!",
+            width: "250px"
+        });
+
+        createImageButton({
+            containerId: "btn-back-home",
+            href: "index.html",
+            src: "images/Button_Image.png",
+            alt: "Back to Home",
+            captionText: "Back to Main Page"
+        });
+    </script>
+
+</body>
+</html>
